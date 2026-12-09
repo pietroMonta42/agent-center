@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentCenter</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='6' y='5' width='20' height='20' rx='3' fill='%23FF48B0'/%3E%3Crect x='4' y='3' width='20' height='20' rx='3' fill='%233255A4' style='mix-blend-mode:multiply'/%3E%3C/svg%3E">
+<script>
+  // one-time move of saved state from the old name (flows, theme, environment, catalog view)
+  for (const k of ['flows', 'theme', 'env', 'catmode']) {
+    const old = localStorage.getItem('quadro.' + k);
+    if (old != null && localStorage.getItem('agentcenter.' + k) == null) localStorage.setItem('agentcenter.' + k, old);
+  }
+  // theme before paint, avoids a flash
+  document.documentElement.dataset.theme = localStorage.getItem('agentcenter.theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+</script>
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body class="first-load">
+<div class="app">
+  <aside class="rail">
+    <div class="brand"><span class="riso">AgentCenter</span><small id="ver"></small></div>
+    <nav class="nav" id="nav">
+      <a href="#/claude" data-view="claude"><span><span class="spark">✳</span> Claude</span><kbd>0</kbd></a>
+      <div class="nav-sep"></div>
+      <a href="#/home" data-view="home"><span>Home</span><kbd>1</kbd></a>
+      <a href="#/catalogo" data-view="catalogo"><span>Catalogo</span><kbd>2</kbd></a>
+      <a href="#/uso" data-view="uso"><span>Uso</span><kbd>3</kbd></a>
+      <a href="#/ambienti" data-view="ambienti"><span>Ambienti</span><kbd>4</kbd></a>
+      <a href="#/flussi" data-view="flussi"><span>Flussi</span><kbd>5</kbd></a>
+    </nav>
+    <div class="rail-foot">
+      <div class="power" title="AgentCenter gira solo mentre questa finestra è aperta. Chiudila e il processo si spegne.">
+        <span class="dot"></span><span><b id="ram">–</b> in uso<br>si spegne alla chiusura</span>
+      </div>
+      <div class="rail-actions">
+        <button class="btn sm ghost" id="theme" title="Cambia tema">Tema</button>
+        <button class="btn sm ghost" id="rescan" title="Rileggi tutti i file (R)">Rileggi</button>
+        <button class="btn sm ghost danger" id="quit" title="Spegni AgentCenter adesso">Spegni</button>
+      </div>
+    </div>
+  </aside>
+  <div class="main">
+    <header class="top">
+      <label class="env-pick"><span>Ambiente</span><select id="env" aria-label="Ambiente corrente"></select></label>
+      <button class="search-trigger" id="open-palette"><span>Cerca elementi o azioni</span><kbd>Ctrl K</kbd></button>
+      <div class="spacer"></div>
+      <button class="btn primary" id="create" title="Apri la vista Claude (0)"><span class="spark">✳</span>Chiedi a Claude</button>
+    </header>
+    <div class="scroll" id="scroll"><main class="page" id="view" tabindex="-1"></main></div>
+  </div>
+</div>
+
+<aside class="drawer" id="drawer" aria-hidden="true"></aside>
+<section class="editor" id="editor" hidden></section>
+<div class="overlay" id="overlay" hidden></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script type="module" src="/js/main.js"></script>
+</body>
+</html>
