@@ -6,6 +6,15 @@ Centro di controllo per la configurazione di Claude Code: vedi tutto quello che 
 
 Serve solo Node.js 20 o superiore. Niente `npm install`: zero dipendenze.
 
+**macOS / Linux:**
+
+```bash
+npm start               # avvia sulla tua configurazione ~/.claude (porta 47821)
+npm run dev             # resta attivo anche dopo la chiusura della finestra (--stay --no-window)
+```
+
+**Windows:**
+
 ```powershell
 # una volta: crea il collegamento nel menu Start (e sul desktop con -Desktop)
 powershell -ExecutionPolicy Bypass -File .\install-shortcut.ps1 -Desktop

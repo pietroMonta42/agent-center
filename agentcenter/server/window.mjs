@@ -23,7 +23,7 @@ export function openWindow(url, onExit) {
   if (!exe) {
     // Fallback: default browser tab. Lifecycle still works through the SSE heartbeat.
     const c = IS_WIN ? spawn('cmd', ['/c', 'start', '""', url], { windowsHide: true, detached: true, stdio: 'ignore' })
-                     : spawn('xdg-open', [url], { detached: true, stdio: 'ignore' });
+                     : spawn(process.platform === 'darwin' ? 'open' : 'xdg-open', [url], { detached: true, stdio: 'ignore' });
     c.on('error', () => {}); c.unref();
     return null;
   }
